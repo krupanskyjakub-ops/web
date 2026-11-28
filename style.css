@@ -23,12 +23,7 @@ html {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(1100px 760px at 92% 2%, rgba(255, 38, 38, .16), transparent 62%),
-    radial-gradient(900px 700px at -5% 30%, rgba(255, 38, 38, .1), transparent 60%),
-    radial-gradient(900px 800px at 105% 58%, rgba(255, 38, 38, .1), transparent 60%),
-    radial-gradient(900px 700px at -5% 88%, rgba(255, 38, 38, .1), transparent 60%),
-    #050505;
+  background: #050505;
   color: var(--text);
   font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.6;
@@ -63,8 +58,7 @@ p, h1, h2, h3 { margin-top: 0; }
 }
 body.has-pointer .cursor-glow { opacity: 1; }
 body:not(.has-pointer) .cursor-glow {
-  opacity: 1; width: 520px; height: 520px; margin: -260px 0 0 -260px;
-  background: radial-gradient(circle, rgba(255, 38, 38, .22), rgba(255, 38, 38, .07) 42%, transparent 70%);
+  opacity: 1;
   animation: wander 16s ease-in-out infinite alternate;
 }
 @keyframes wander {
@@ -688,7 +682,12 @@ input[type="range"]:focus-visible { outline: 2px solid var(--red); outline-offse
   .hero-content { padding-bottom: 10px; }
   .hero-lines { inset: 40% 0 0 0; }
   .portrait-wrap { margin: 10px -16px 0; }
-  .portrait-card { width: 100%; margin-right: 0; }
+  /* na mobilu postavu vycentrovat a okraje fotky zjemnit souměrně */
+  .portrait-card { width: 100%; margin-right: 0; left: -1.8%; }
+  .portrait-bg, .portrait-streaks {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 22%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 22%, #000 84%, transparent 100%);
+  }
   .scroll-hint { display: none; }
 
   .about, .contact-card { grid-template-columns: 1fr; }
