@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/jakub-hero.jpg">
+  <link rel="preload" as="image" href="assets/jakub-hero-cutout.webp" type="image/webp">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -102,11 +102,10 @@
       </div>
 
       <div class="portrait-wrap" data-parallax>
-        <div class="portrait-glow"></div>
-        <div class="portrait-ring" aria-hidden="true"></div>
-        <div class="portrait-card">
-          <img src="assets/jakub-hero.jpg" width="1337" height="1176" alt="Jakub Krupanský" fetchpriority="high">
-        </div>
+        <picture>
+          <source srcset="assets/jakub-hero-cutout.webp" type="image/webp">
+          <img class="portrait-img" src="assets/jakub-hero-cutout.png" width="925" height="1164" alt="Jakub Krupanský" fetchpriority="high">
+        </picture>
       </div>
 
       <a class="scroll-hint" href="#o-mne" aria-label="Posunout dolů"><span></span></a>
