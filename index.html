@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Jakub Krupanský | Finance a reality Brno</title>
-  <meta name="description" content="Jakub Krupanský, finanční a realitní konzultant Broker Consulting v Brně. Hypotéky, reality, finanční plán a ochrana majetku na jednom místě.">
+  <title>Hypotéky, reality a finance Brno | Jakub Krupanský</title>
+  <meta name="description" content="Finanční a realitní konzultant v Brně. Pomohu vám s hypotékou, refinancováním, koupí či prodejem nemovitosti, finančním plánem i pojištěním. Osobně v Brně nebo online.">
   <link rel="canonical" href="https://jakubkrupansky.cz/">
   <meta name="theme-color" content="#050505">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="cs_CZ">
-  <meta property="og:title" content="Jakub Krupanský | Finance a reality v Brně">
-  <meta property="og:description" content="Hypotéky, reality, finanční plán a ochrana majetku pod jednou střechou. Brno a okolí, osobně i online.">
+  <meta property="og:title" content="Jakub Krupanský | Hypotéky, reality a finance v Brně">
+  <meta property="og:description" content="Hypotéky, reality, finanční plán a pojištění pod jednou střechou. Brno a okolí, osobně i online.">
   <meta property="og:url" content="https://jakubkrupansky.cz/">
   <meta property="og:image" content="https://jakubkrupansky.cz/assets/nahled-jakub-krupansky.jpg">
   <meta property="og:image:width" content="1200">
@@ -23,33 +23,173 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/jakub-pozadi-2.jpg">
-  <link rel="preload" as="image" href="assets/jakub-vyrez-2.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="preload" as="image" href="assets/jakub-vyrez-2.webp">
+  <link rel="stylesheet" href="style.css?v=12">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FinancialService",
-    "name": "Jakub Krupanský – finanční a realitní konzultant",
-    "url": "https://jakubkrupansky.cz/",
-    "image": "https://jakubkrupansky.cz/assets/jakub-hero.jpg",
-    "telephone": "+420608070473",
-    "email": "jakub.krupansky@bcas.cz",
-    "areaServed": "Brno a Jihomoravský kraj",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Křenová 409/52",
-      "postalCode": "602 00",
-      "addressLocality": "Brno",
-      "addressCountry": "CZ"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://jakubkrupansky.cz/#web",
+      "url": "https://jakubkrupansky.cz/",
+      "name": "Jakub Krupanský – finance a reality Brno",
+      "inLanguage": "cs"
     },
-    "employee": {
+    {
       "@type": "Person",
+      "@id": "https://jakubkrupansky.cz/#jakub",
       "name": "Jakub Krupanský",
       "jobTitle": "Finanční a realitní konzultant",
-      "worksFor": { "@type": "Organization", "name": "Broker Consulting" },
-      "sameAs": ["https://cz.linkedin.com/in/jakub-krupansk%C3%BD-5197033a6"]
+      "image": "https://jakubkrupansky.cz/assets/nahled-jakub-krupansky.jpg",
+      "url": "https://jakubkrupansky.cz/",
+      "telephone": "+420608070473",
+      "email": "jakub.krupansky@bcas.cz",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Broker Consulting",
+        "url": "https://www.bcas.cz/"
+      },
+      "knowsAbout": [
+        "Hypotéky",
+        "Refinancování hypoték",
+        "Koupě a prodej nemovitostí",
+        "Finanční plánování",
+        "Investice",
+        "Pojištění"
+      ],
+      "sameAs": [
+        "https://cz.linkedin.com/in/jakub-krupansk%C3%BD-5197033a6"
+      ]
+    },
+    {
+      "@type": [
+        "FinancialService",
+        "RealEstateAgent"
+      ],
+      "@id": "https://jakubkrupansky.cz/#sluzba",
+      "name": "Jakub Krupanský – finanční a realitní konzultant Brno",
+      "url": "https://jakubkrupansky.cz/",
+      "image": "https://jakubkrupansky.cz/assets/nahled-jakub-krupansky.jpg",
+      "telephone": "+420608070473",
+      "email": "jakub.krupansky@bcas.cz",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Křenová 409/52",
+        "postalCode": "602 00",
+        "addressLocality": "Brno",
+        "addressRegion": "Jihomoravský kraj",
+        "addressCountry": "CZ"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Brno"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Jihomoravský kraj"
+        }
+      ],
+      "employee": {
+        "@id": "https://jakubkrupansky.cz/#jakub"
+      },
+      "knowsLanguage": "cs",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Služby",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Hypotéky a refinancování",
+              "areaServed": "Brno"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Koupě, prodej a pronájem nemovitostí",
+              "areaServed": "Brno"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Finanční plán a investice",
+              "areaServed": "Brno"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Životní a majetkové pojištění",
+              "areaServed": "Brno"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jakubkrupansky.cz/#otazky",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Je první schůzka nezávazná?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ano. Na první schůzce se seznámíme, probereme vaši situaci a cíle a řekneme si, jak vám můžu pomoct. K ničemu se nezavazujete."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kolik si můžu půjčit na hypotéku?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Záleží hlavně na vašich příjmech, výdajích a vlastních zdrojích. Na vlastní bydlení banky podle pravidel ČNB půjčují nejvýš 80 % hodnoty nemovitosti, žadatelům do 36 let až 90 %. Na investiční byt je to obvykle 70 %. Přesnou částku vám spočítám na schůzce."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Končí mi fixace hypotéky. Co mám dělat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ozvěte se ideálně několik měsíců předem. Porovnám nabídku vaší banky s ostatními bankami a když to bude výhodnější, připravím refinancování tak, aby vše proběhlo včas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Proč nejít rovnou do své banky?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vaše banka vám nabídne jen své produkty. Já porovnám nabídky více bank a pojišťoven, pomůžu vyjednat lepší podmínky a pohlídám, aby hypotéka, koupě nemovitosti i pojištění do sebe zapadaly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pomůžete i s prodejem nemovitosti v Brně?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ano. Pomůžu s odhadem ceny, prezentací, prohlídkami, smlouvami i převodem na katastru. A když kupující potřebuje hypotéku, vyřešíme ji rovnou s ním."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kde se můžeme potkat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "V kanceláři na Křenové 409/52 v Brně, nebo online přes videohovor. Pomáhám klientům z Brna a celého Jihomoravského kraje."
+          }
+        }
+      ]
     }
-  }
+  ]
+}
   </script>
 </head>
 <body>
@@ -70,6 +210,7 @@
         <a href="#sluzby">Služby</a>
         <a href="#kalkulacka">Kalkulačka</a>
         <a href="#jak-pracuji">Jak pracuji</a>
+        <a href="#otazky">Časté otázky</a>
         <a href="#kontakt">Kontakt</a>
         <div class="nav-mobile-extra">
           <a class="btn btn-primary" href="tel:+420608070473">Zavolat 608 070 473</a>
@@ -93,7 +234,7 @@
       </div>
 
       <div class="hero-content">
-        <p class="eyebrow">Finanční a realitní konzultant</p>
+        <p class="eyebrow">Finanční a realitní konzultant v Brně</p>
         <h1><span class="line">Finance a reality</span> <span class="line">pod <em>jednou</em> střechou</span></h1>
         <p class="hero-copy">Jsem finanční a realitní konzultant. Pomáhám lidem s jistotou zvládat osobní cíle a velká životní rozhodnutí.</p>
         <div class="hero-actions">
@@ -112,8 +253,7 @@
           <img class="portrait-bg" src="assets/jakub-pozadi-2.jpg" width="1337" height="1176" alt="" aria-hidden="true" fetchpriority="high">
           <div class="portrait-streaks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
           <picture>
-            <source srcset="assets/jakub-vyrez-2.webp" type="image/webp">
-            <img class="portrait-person" src="assets/jakub-vyrez-2.png" width="1337" height="1176" alt="Jakub Krupanský">
+            <img class="portrait-person" src="assets/jakub-vyrez-2.webp" width="1337" height="1176" alt="Jakub Krupanský, finanční a realitní konzultant v Brně">
           </picture>
         </div>
       </div>
@@ -126,7 +266,8 @@
       <div class="section-copy reveal">
         <p class="eyebrow">O mně</p>
         <h2>Vaše rozhodnutí beru jako svá</h2>
-        <p>Jmenuji se Jakub Krupanský. Věřím, že dobrá rozhodnutí stojí na důvěře a na tom, že si člověk nejdřív opravdu porozumí s tím, kdo mu radí. Proto se vás nejdřív ptám a poslouchám, co je pro vás důležité. Ke každému klientovi přistupuji, jako bych řešil vlastní budoucnost: poctivě, s rozvahou a s ohledem na to, kam chcete dojít.</p>
+        <p>Jmenuji se Jakub Krupanský a pomáhám lidem z Brna a okolí s hypotékami, nemovitostmi a financemi. Věřím, že dobrá rozhodnutí stojí na důvěře. Proto se vás nejdřív ptám a poslouchám, co je pro vás důležité, a teprve potom navrhuji řešení.</p>
+        <p>Když něco slíbím, platí to: termíny, telefonáty i papíry. U složitějších případů se navíc opírám o tým zkušených kolegů a specialistů Broker Consulting, takže na nic nezapomeneme.</p>
       </div>
       <div class="feature-grid">
         <article class="feature-card spot tilt reveal">
@@ -157,6 +298,7 @@
       <div class="section-head reveal">
         <p class="eyebrow">Služby</p>
         <h2>Komplexní služby pro váš klid a jistotu</h2>
+        <p>Hypotéky, reality, finanční plán a pojištění pro klienty z Brna a Jihomoravského kraje.</p>
       </div>
       <div class="service-grid">
         <article class="service-card spot tilt reveal">
@@ -282,6 +424,40 @@
       </ol>
     </section>
 
+    <!-- ČASTÉ OTÁZKY -->
+    <section class="section faq" id="otazky">
+      <div class="section-head reveal">
+        <p class="eyebrow">Časté otázky</p>
+        <h2>Na co se mě klienti nejčastěji ptají</h2>
+      </div>
+      <div class="faq-list">
+        <details class="reveal">
+          <summary>Je první schůzka nezávazná?</summary>
+          <p>Ano. Na první schůzce se seznámíme, probereme vaši situaci a cíle a řekneme si, jak vám můžu pomoct. K ničemu se nezavazujete.</p>
+        </details>
+        <details class="reveal">
+          <summary>Kolik si můžu půjčit na hypotéku?</summary>
+          <p>Záleží hlavně na vašich příjmech, výdajích a vlastních zdrojích. Na vlastní bydlení banky podle pravidel ČNB půjčují nejvýš 80 % hodnoty nemovitosti, žadatelům do 36 let až 90 %. Na investiční byt je to obvykle 70 %. Přesnou částku vám spočítám na schůzce.</p>
+        </details>
+        <details class="reveal">
+          <summary>Končí mi fixace hypotéky. Co mám dělat?</summary>
+          <p>Ozvěte se ideálně několik měsíců předem. Porovnám nabídku vaší banky s ostatními bankami a když to bude výhodnější, připravím refinancování tak, aby vše proběhlo včas.</p>
+        </details>
+        <details class="reveal">
+          <summary>Proč nejít rovnou do své banky?</summary>
+          <p>Vaše banka vám nabídne jen své produkty. Já porovnám nabídky více bank a pojišťoven, pomůžu vyjednat lepší podmínky a pohlídám, aby hypotéka, koupě nemovitosti i pojištění do sebe zapadaly.</p>
+        </details>
+        <details class="reveal">
+          <summary>Pomůžete i s prodejem nemovitosti v Brně?</summary>
+          <p>Ano. Pomůžu s odhadem ceny, prezentací, prohlídkami, smlouvami i převodem na katastru. A když kupující potřebuje hypotéku, vyřešíme ji rovnou s ním.</p>
+        </details>
+        <details class="reveal">
+          <summary>Kde se můžeme potkat?</summary>
+          <p>V kanceláři na Křenové 409/52 v Brně, nebo online přes videohovor. Pomáhám klientům z Brna a celého Jihomoravského kraje.</p>
+        </details>
+      </div>
+    </section>
+
     <!-- KONTAKT -->
     <section class="section contact" id="kontakt">
       <div class="contact-card">
@@ -326,6 +502,9 @@
               <em class="error">Zadejte platný e-mail.</em>
             </label>
           </div>
+          <label>Telefon <span class="optional">(nepovinné)</span>
+            <input type="tel" name="phone" placeholder="Abych vám mohl zavolat zpět" autocomplete="tel" inputmode="tel">
+          </label>
           <label>Co chcete řešit?
             <select name="topic" required>
               <option value="">Vyberte téma</option>
@@ -345,9 +524,18 @@
             <input type="checkbox" name="consent" required>
             <span>Souhlasím se <a href="ochrana-osobnich-udaju.html">zpracováním osobních údajů</a> za účelem odpovědi na můj dotaz.</span>
           </label>
+          <!-- ochrana proti spamu: skryté pole, které vyplní jen roboti -->
+          <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn btn-primary form-submit" type="submit"><span>Odeslat zprávu</span></button>
-          <p class="form-note">Po kliknutí se otevře váš e-mail s připravenou zprávou.</p>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <p class="form-note">Zpráva přijde přímo mně. Ozvu se vám co nejdřív.</p>
         </form>
+        <div class="form-success" id="form-success" hidden tabindex="-1">
+          <span class="form-success-icon" aria-hidden="true"></span>
+          <h3>Děkuji, zpráva je odeslaná</h3>
+          <p>Ozvu se vám co nejdřív. Pokud spěcháte, zavolejte mi na <a href="tel:+420608070473">608 070 473</a>.</p>
+          <button type="button" class="btn btn-outline" id="form-again"><span>Napsat další zprávu</span></button>
+        </div>
 
         <div class="map-wrap reveal" id="map">
           <a class="map-open" href="https://www.google.com/maps/search/?api=1&amp;query=K%C5%99enov%C3%A1+409%2F52%2C+602+00+Brno" target="_blank" rel="noopener noreferrer">Otevřít v Google Mapách</a>
@@ -363,7 +551,7 @@
       <span class="brand-role">Broker Consulting</span>
     </a>
     <img class="footer-company-logo" src="assets/broker-consulting-logo-white.png" width="900" height="336" loading="lazy" alt="Broker Consulting">
-    <p>© <span id="year">2026</span> Jakub Krupanský | Broker Consulting</p>
+    <p>© <span id="year">2026</span> Jakub Krupanský | Broker Consulting<br><span class="footer-nap">Křenová 409/52, 602 00 Brno | <a href="tel:+420608070473">608 070 473</a></span></p>
     <div class="footer-links">
       <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a>
       <a href="cookies.html">Cookies</a>
@@ -371,6 +559,6 @@
   </footer>
 
 
-  <script src="script.js?v=6" defer></script>
+  <script src="script.js?v=10" defer></script>
 </body>
 </html>

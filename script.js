@@ -204,17 +204,73 @@
     }
   });
 
-  form.addEventListener("submit", (e) => {
+  /* Odesílání přímo z webu přes Web3Forms.
+     Klíč získáte zdarma na https://web3forms.com (zadáte svůj e-mail a klíč vám přijde).
+     Dokud klíč není vyplněný, formulář otevře e-mail jako dřív. */
+  const WEB3FORMS_KEY = "SEM_VLOZTE_KLIC";
+  const status = form.querySelector(".form-status");
+  const submitBtn = form.querySelector(".form-submit span");
+  const success = document.getElementById("form-success");
+
+  const mailtoFallback = (d) => {
+    const subject = encodeURIComponent(`Poptávka z webu: ${d.get("topic")}`);
+    const text = `Jméno: ${d.get("name")}\nE-mail: ${d.get("email")}\nTelefon: ${d.get("phone") || "-"}\nTéma: ${d.get("topic")}\n\nZpráva:\n${d.get("message")}`;
+    window.location.href = `mailto:jakub.krupansky@bcas.cz?subject=${subject}&body=${encodeURIComponent(text)}`;
+  };
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     form.classList.add("was-validated");
+    status.textContent = "";
     if (!form.checkValidity()) {
       form.querySelector(":invalid")?.focus();
       return;
     }
     const d = new FormData(form);
-    const subject = encodeURIComponent(`Poptávka z webu: ${d.get("topic")}`);
-    const text = `Jméno: ${d.get("name")}\nE-mail: ${d.get("email")}\nTéma: ${d.get("topic")}\n\nZpráva:\n${d.get("message")}`;
-    window.location.href = `mailto:jakub.krupansky@bcas.cz?subject=${subject}&body=${encodeURIComponent(text)}`;
+    if (d.get("botcheck")) return;
+    if (!WEB3FORMS_KEY || WEB3FORMS_KEY === "SEM_VLOZTE_KLIC") {
+      mailtoFallback(d);
+      return;
+    }
+
+    submitBtn.textContent = "Odesílám…";
+    form.classList.add("is-sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Poptávka z webu: ${d.get("topic")}`,
+          from_name: "jakubkrupansky.cz",
+          replyto: d.get("email"),
+          "Jméno": d.get("name"),
+          "E-mail": d.get("email"),
+          "Telefon": d.get("phone") || "-",
+          "Téma": d.get("topic"),
+          "Zpráva": d.get("message"),
+          botcheck: false,
+        }),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok || result.success === false) throw new Error(result.message || res.status);
+      form.reset();
+      form.classList.remove("was-validated");
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
+    } catch (err) {
+      status.innerHTML = 'Zprávu se nepodařilo odeslat. Zkuste to prosím znovu, nebo mi zavolejte na <a href="tel:+420608070473">608 070 473</a>.';
+    } finally {
+      submitBtn.textContent = "Odeslat zprávu";
+      form.classList.remove("is-sending");
+    }
+  });
+
+  document.getElementById("form-again")?.addEventListener("click", () => {
+    success.hidden = true;
+    form.hidden = false;
+    form.querySelector('[name="name"]').focus();
   });
 
   const yearEl = document.getElementById("year");
