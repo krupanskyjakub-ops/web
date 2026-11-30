@@ -326,10 +326,10 @@
     bar.setAttribute("role", "dialog");
     bar.setAttribute("aria-label", "Souhlas s cookies");
     bar.innerHTML = `
-      <p>Rád bych věděl, jak web používáte, abych ho mohl zlepšovat. K tomu používám Google Analytics, který ukládá cookies. Souhlasíte? <a href="cookies.html">Více o cookies</a></p>
+      <p><strong>Pomozte mi zlepšovat web.</strong> Souhlasíte s cookies? <a href="cookies.html">Více</a></p>
       <div class="cookie-actions">
-        <button type="button" class="btn btn-outline" data-consent="denied"><span>Odmítnout</span></button>
-        <button type="button" class="btn btn-primary" data-consent="granted"><span>Přijmout</span></button>
+        <button type="button" class="btn btn-outline" data-consent="denied"><span>Ne</span></button>
+        <button type="button" class="btn btn-primary" data-consent="granted"><span>Ano</span></button>
       </div>`;
     document.body.appendChild(bar);
     requestAnimationFrame(() => bar.classList.add("is-visible"));

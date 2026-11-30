@@ -652,7 +652,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--red); outline-offse
 /* Lišta se souhlasem s cookies */
 .cookie-bar {
   position: fixed; z-index: 80; left: 50%; bottom: 20px;
-  width: min(760px, calc(100% - 24px));
+  width: min(520px, calc(100% - 24px));
   display: flex; align-items: center; gap: 20px;
   padding: 18px 20px; background: rgba(14,14,14,.96);
   border: 1px solid var(--border); border-top: 2px solid var(--red);
@@ -661,13 +661,15 @@ input[type="range"]:focus-visible { outline: 2px solid var(--red); outline-offse
   transform: translate(-50%, 140%); transition: transform .4s cubic-bezier(.2,.7,.2,1);
 }
 .cookie-bar.is-visible { transform: translate(-50%, 0); }
-.cookie-bar p { margin: 0; font-size: .9rem; color: var(--muted); }
+.cookie-bar p { margin: 0; font-size: .95rem; color: var(--muted); }
+.cookie-bar p strong { color: #fff; font-weight: 600; }
+.cookie-actions .btn { min-width: 72px; }
 .cookie-bar p a { color: #fff; text-decoration: underline; text-decoration-color: var(--red); }
 .cookie-actions { display: flex; gap: 10px; flex-shrink: 0; }
 .cookie-actions .btn { min-height: 44px; padding: 0 18px; font-size: .9rem; }
 @media (max-width: 640px) {
-  .cookie-bar { flex-direction: column; align-items: stretch; bottom: 12px; padding: 16px; gap: 14px; }
-  .cookie-actions .btn { flex: 1; }
+  .cookie-bar { bottom: 12px; padding: 14px 16px; gap: 12px; }
+  .cookie-actions .btn { min-width: 0; padding: 0 16px; }
 }
 
 /* Patička */
