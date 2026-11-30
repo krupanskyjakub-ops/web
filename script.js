@@ -15,6 +15,7 @@
   const onScroll = () => {
     const y = window.scrollY;
     header.classList.toggle("is-scrolled", y > 12);
+    if (hero && y < hero.offsetHeight * 0.5) document.querySelectorAll("#menu > a.is-active").forEach((l) => l.classList.remove("is-active"));
     const max = document.documentElement.scrollHeight - innerHeight;
     progressBar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
 
