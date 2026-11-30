@@ -207,7 +207,7 @@
   /* Odesílání přímo z webu přes Web3Forms.
      Klíč získáte zdarma na https://web3forms.com (zadáte svůj e-mail a klíč vám přijde).
      Dokud klíč není vyplněný, formulář otevře e-mail jako dřív. */
-  const WEB3FORMS_KEY = "SEM_VLOZTE_KLIC";
+  const WEB3FORMS_KEY = "50a77eac-9037-4f4a-b386-39b8d0f99e79";
   const status = form.querySelector(".form-status");
   const submitBtn = form.querySelector(".form-submit span");
   const success = document.getElementById("form-success");
