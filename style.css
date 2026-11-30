@@ -439,6 +439,18 @@ h3 { margin-bottom: 8px; font-size: 1.05rem; line-height: 1.35; }
 .field-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
 .field-head label { font-weight: 600; }
 .field-head output { font: 700 1.3rem "Playfair Display", Georgia, serif; font-variant-numeric: tabular-nums; }
+.num-field {
+  display: inline-flex; align-items: baseline; gap: 6px;
+  padding: 4px 10px; border: 1px solid rgba(255,255,255,.14); background: rgba(0,0,0,.35);
+  transition: border-color .2s, box-shadow .2s;
+}
+.num-field:focus-within { border-color: var(--red); box-shadow: 0 0 0 3px rgba(255,38,38,.15); }
+.num-field span { font: 600 .95rem Inter, system-ui, sans-serif; color: var(--muted); }
+.num-input {
+  width: 8.6ch; padding: 0; border: 0; outline: 0; background: transparent; color: #fff; text-align: right;
+  font: 700 1.15rem Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.01em;
+}
+.num-input.num-short { width: 3.6ch; }
 
 input[type="range"] {
   -webkit-appearance: none; appearance: none; width: 100%; height: 30px; margin: 0;
@@ -466,7 +478,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--red); outline-offse
 .calc-label { color: var(--muted); margin-bottom: 4px; }
 .calc-payment {
   margin-bottom: 22px; white-space: nowrap; font-variant-numeric: tabular-nums;
-  font: 700 clamp(2.4rem, 5.4vw, 4rem)/1.05 "Playfair Display", Georgia, serif;
+  font: 800 clamp(2.4rem, 5.4vw, 4rem)/1.05 Inter, system-ui, sans-serif; letter-spacing: -.03em;
 }
 .calc-bar { display: flex; height: 8px; background: rgba(255,255,255,.12); margin-bottom: 10px; }
 .calc-bar span { display: block; height: 100%; background: var(--red); transition: width .3s ease; }

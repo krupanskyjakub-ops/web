@@ -181,9 +181,11 @@
     const total = m * n;
     const rateText = (+rate.value).toLocaleString("cs-CZ", { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + " %";
 
-    out("o-amount").textContent = czk(P);
-    out("o-years").textContent = `${years.value} ${yearsLabel(+years.value)}`;
-    out("o-rate").textContent = rateText;
+    const ia = out("i-amount"), iy = out("i-years"), ir = out("i-rate");
+    if (document.activeElement !== ia) ia.value = fmt.format(P);
+    if (document.activeElement !== iy) iy.value = years.value;
+    if (document.activeElement !== ir) ir.value = (+rate.value).toLocaleString("cs-CZ", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+    out("u-years").textContent = yearsLabel(+years.value);
     animateNumber(out("r-payment"), m);
     out("r-total").textContent = czk(total);
     out("r-interest").textContent = czk(total - P);
@@ -192,6 +194,26 @@
     last = { P, y: years.value, rateText, m };
   };
   [amount, years, rate].forEach((i) => i.addEventListener("input", calc));
+
+  /* Ruční zadání hodnot do políček */
+  const parseNum = (s) => parseFloat(String(s).replace(/\s/g, "").replace(/Kč|%|let|roky?/gi, "").replace(",", "."));
+  [["i-amount", amount], ["i-years", years], ["i-rate", rate]].forEach(([id, slider]) => {
+    const field = out(id);
+    const apply = (final) => {
+      let v = parseNum(field.value);
+      if (isNaN(v)) { if (final) calc(); return; }
+      const min = +slider.min, max = +slider.max;
+      if (final) v = Math.min(max, Math.max(min, v));
+      else if (v < min || v > max) return;
+      slider.value = v;
+      calc();
+    };
+    field.addEventListener("input", () => apply(false));
+    field.addEventListener("change", () => apply(true));
+    field.addEventListener("blur", () => { apply(true); calc(); });
+    field.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); field.blur(); } });
+    field.addEventListener("focus", () => field.select());
+  });
   calc();
 
   /* ---------- Formulář ---------- */

@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/jakub-pozadi-2.jpg">
   <link rel="preload" as="image" href="assets/jakub-vyrez-2.webp">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=16">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -357,19 +357,19 @@
         <div class="calc-left">
           <p class="eyebrow eyebrow-light">Hypoteční kalkulačka</p>
           <h2>Kolik bude stát vaše hypotéka?</h2>
-          <p class="calc-intro">Posuňte jezdci a uvidíte orientační měsíční splátku. Přesnou nabídku připravím podle aktuálních sazeb bank.</p>
+          <p class="calc-intro">Posuňte jezdci nebo hodnoty rovnou napište a uvidíte orientační měsíční splátku. Přesnou nabídku připravím podle aktuálních sazeb bank.</p>
           <div class="calc-form">
             <div class="field">
-              <div class="field-head"><label for="c-amount">Výše úvěru</label><output id="o-amount" for="c-amount">4 000 000 Kč</output></div>
-              <input type="range" id="c-amount" min="300000" max="15000000" step="50000" value="4000000">
+              <div class="field-head"><label for="i-amount">Výše úvěru</label><span class="num-field"><input id="i-amount" class="num-input" type="text" inputmode="numeric" value="4 000 000" aria-label="Výše úvěru v Kč"><span>Kč</span></span></div>
+              <input type="range" id="c-amount" min="300000" max="30000000" step="50000" value="4000000">
             </div>
             <div class="field">
-              <div class="field-head"><label for="c-years">Doba splácení</label><output id="o-years" for="c-years">30 let</output></div>
+              <div class="field-head"><label for="i-years">Doba splácení</label><span class="num-field"><input id="i-years" class="num-input num-short" type="text" inputmode="numeric" value="30" aria-label="Doba splácení v letech"><span id="u-years">let</span></span></div>
               <input type="range" id="c-years" min="5" max="40" step="1" value="30">
             </div>
             <div class="field">
-              <div class="field-head"><label for="c-rate">Úroková sazba</label><output id="o-rate" for="c-rate">4,5 %</output></div>
-              <input type="range" id="c-rate" min="1" max="9" step="0.05" value="4.5">
+              <div class="field-head"><label for="i-rate">Úroková sazba</label><span class="num-field"><input id="i-rate" class="num-input num-short" type="text" inputmode="decimal" value="4,5" aria-label="Úroková sazba v procentech"><span>%</span></span></div>
+              <input type="range" id="c-rate" min="1" max="9" step="0.01" value="4.5">
             </div>
           </div>
         </div>
@@ -558,6 +558,6 @@
   </footer>
 
 
-  <script src="script.js?v=12" defer></script>
+  <script src="script.js?v=13" defer></script>
 </body>
 </html>
