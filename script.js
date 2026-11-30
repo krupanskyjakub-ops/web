@@ -296,6 +296,65 @@
     form.querySelector('[name="name"]').focus();
   });
 
+  /* ---------- Google Analytics se souhlasem ----------
+     ID měření najdete v Google Analytics: Správce > Datové proudy > váš web (začíná na G-). */
+  const GA_ID = "G-HH4CDHQR19";
+  const CONSENT_KEY = "jk-cookies";
+  const gaReady = /^G-[A-Z0-9]+$/.test(GA_ID);
+  const readConsent = () => { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } };
+  const saveConsent = (v) => { try { localStorage.setItem(CONSENT_KEY, v); } catch (e) {} };
+  let gaLoaded = false;
+
+  const loadGA = () => {
+    if (gaLoaded || !gaReady) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID);
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.appendChild(s);
+  };
+
+  const showBanner = () => {
+    if (document.getElementById("cookie-bar")) return;
+    const bar = document.createElement("div");
+    bar.id = "cookie-bar";
+    bar.className = "cookie-bar";
+    bar.setAttribute("role", "dialog");
+    bar.setAttribute("aria-label", "Souhlas s cookies");
+    bar.innerHTML = `
+      <p>Rád bych věděl, jak web používáte, abych ho mohl zlepšovat. K tomu používám Google Analytics, který ukládá cookies. Souhlasíte? <a href="cookies.html">Více o cookies</a></p>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn-outline" data-consent="denied"><span>Odmítnout</span></button>
+        <button type="button" class="btn btn-primary" data-consent="granted"><span>Přijmout</span></button>
+      </div>`;
+    document.body.appendChild(bar);
+    requestAnimationFrame(() => bar.classList.add("is-visible"));
+    bar.querySelectorAll("[data-consent]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const v = b.dataset.consent;
+        saveConsent(v);
+        if (v === "granted") loadGA();
+        bar.classList.remove("is-visible");
+        setTimeout(() => bar.remove(), 400);
+      })
+    );
+  };
+
+  if (gaReady) {
+    const c = readConsent();
+    if (c === "granted") loadGA();
+    else if (c !== "denied") setTimeout(showBanner, 1200);
+    const settings = document.getElementById("cookie-settings");
+    if (settings) {
+      settings.hidden = false;
+      settings.addEventListener("click", (e) => { e.preventDefault(); showBanner(); });
+    }
+  }
+
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
