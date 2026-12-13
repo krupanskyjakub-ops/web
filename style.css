@@ -713,8 +713,17 @@ input[type="range"]:focus-visible { outline: 2px solid var(--red); outline-offse
 .legal-row-head { background: rgba(255,255,255,.03); }
 .legal-row-head span { color: var(--red) !important; font-size: .7rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .legal-page .btn { margin-top: 36px; }
+.legal-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: -36px 0 48px; font-size: .92rem; }
+.legal-nav a { color: var(--muted); text-decoration: none !important; }
+.legal-nav a:hover, .legal-nav a[aria-current="page"] { color: #fff; }
+.legal-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--red); }
+.legal-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.legal-cta .btn { margin-top: 0; text-decoration: none !important; }
+.legal-page ul a, .legal-page p a { color: #fff; }
+.legal-row-2 { grid-template-columns: 140px 1fr; }
 @media (max-width: 600px) {
-  .legal-row { grid-template-columns: 1fr; gap: 4px; }
+  .legal-row, .legal-row-2 { grid-template-columns: 1fr; gap: 4px; }
+  .legal-cta .btn { width: 100%; }
   .legal-row-head { display: none; }
   .legal-top { margin-bottom: 44px; }
 }
